@@ -254,8 +254,6 @@ fragment SingleEscapeCharacter: ['"\\bfnrtv];
 
 fragment NonEscapeCharacter: ~['"\\bfnrtv0-9xu\r\n];
 
-fragment EscapeCharacter: SingleEscapeCharacter | [0-9] | [xu];
-
 fragment LineContinuation: '\\' [\r\n\u2028\u2029]+;
 
 fragment HexDigit: [_0-9a-fA-F];
