@@ -233,10 +233,11 @@ fragment SingleStringCharacter: ~['\\\r\n] | '\\' EscapeSequence | LineContinuat
 
 fragment EscapeSequence:
     CharacterEscapeSequence
-    | '0' // no digit ahead! TODO
+    | '0'
     | HexEscapeSequence
     | UnicodeEscapeSequence
     | ExtendedUnicodeEscapeSequence
+    | OctalEscapeSequence
 ;
 
 fragment CharacterEscapeSequence: SingleEscapeCharacter | NonEscapeCharacter;
@@ -249,6 +250,8 @@ fragment UnicodeEscapeSequence:
 ;
 
 fragment ExtendedUnicodeEscapeSequence: 'u' '{' HexDigit+ '}';
+
+fragment OctalEscapeSequence: [0-9] [0-9]? [0-9]? {!this.IsStrictMode()}?;
 
 fragment SingleEscapeCharacter: ['"\\bfnrtv];
 
